@@ -1,0 +1,86 @@
+/* =========================================================================
+   MovieFlex - Admin layout & components
+   ========================================================================= */
+.admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.admin-sidebar {
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border-soft);
+  padding: 20px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-sidebar .brand { padding: 4px 8px 18px; }
+.admin-side-link {
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--fg-muted);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-side-link:hover { background: var(--bg-hover); color: var(--fg); }
+.admin-side-link.active { background: rgba(34, 211, 238, 0.12); color: var(--primary); font-weight: 600; }
+.admin-side-sep { height: 1px; background: var(--border-soft); margin: 10px 8px; }
+.admin-main { padding: 26px 30px; max-width: 1200px; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+.admin-topbar h1 { margin: 0; font-size: 1.6rem; }
+
+/* Stat cards */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 26px; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 18px 20px; }
+.stat-card .stat-value { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+.stat-card .stat-label { font-size: 0.85rem; color: var(--fg-muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-soft); }
+table.data { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
+table.data th, table.data td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+table.data th { background: var(--bg-elev); color: var(--fg-muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; }
+table.data tr:last-child td { border-bottom: none; }
+table.data tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.table-actions { display: flex; gap: 6px; }
+
+/* Admin forms / panels */
+.admin-panel { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 22px; margin-bottom: 22px; }
+.admin-panel h2 { margin-top: 0; font-size: 1.2rem; }
+.stat-inline { display: flex; gap: 22px; flex-wrap: wrap; }
+.stat-inline .item .n { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+.stat-inline .item .l { font-size: 0.8rem; color: var(--fg-dim); }
+
+/* Import steps */
+.steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.step { padding: 6px 12px; border-radius: 20px; background: var(--bg-elev); border: 1px solid var(--border); font-size: 0.82rem; color: var(--fg-muted); }
+.step.active { background: rgba(34, 211, 238, 0.14); color: var(--primary); border-color: var(--primary); }
+.step.done { background: rgba(52, 199, 123, 0.14); color: var(--success); border-color: var(--success); }
+
+.map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.map-item { display: flex; flex-direction: column; gap: 6px; }
+.map-item label { font-size: 0.8rem; color: var(--fg-muted); }
+
+.report-summary { display: flex; gap: 24px; flex-wrap: wrap; padding: 16px 18px; background: var(--bg-elev); border-radius: 12px; margin-bottom: 18px; }
+.report-summary .n { font-size: 1.6rem; font-weight: 800; }
+.report-summary .ok { color: var(--success); }
+.report-summary .bad { color: var(--danger); }
+
+/* Responsive admin */
+@media (max-width: 860px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 14px;
+    gap: 2px;
+  }
+  .admin-sidebar .brand { padding: 0 10px 0 0; }
+  .admin-side-sep { display: none; }
+  .admin-main { padding: 18px 16px; }
+}

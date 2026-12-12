@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# environment / secrets (NEVER commit real values)
+.env
+.env.local
+.env.*.local
+
+# vercel
+.vercel
+
+# logs / os
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
